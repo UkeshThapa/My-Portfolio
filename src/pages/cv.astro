@@ -1,0 +1,36 @@
+---
+import Byline from "../components/papers/Byline.astro";
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {getPortfolio,getCV,getProfile,getCVDownload} from '../lib/portfolio';
+import {getVisibleCourses} from '../lib/collections';
+import {localUrl} from '../lib/links';
+import GrantRow from '../components/research/GrantRow.astro';
+import AwardRow from '../components/research/AwardRow.astro';
+const cv=getCV(),profile=getProfile();
+const {papers,grants,awards,today,selectedIds}=await getPortfolio();
+const selected=selectedIds.flatMap(id=>papers.filter(p=>p.id===id));
+const courses=await getVisibleCourses();
+const pdf=getCVDownload();
+---
+<BaseLayout title="Curriculum vitae">
+<p class="label">Curriculum vitae</p><h1>{profile.name}</h1><p>{profile.tagline}</p>
+{profile.links.map(l=><p><a href={l.url}>{l.label}</a></p>)}
+<div class="actions">
+  {pdf ? <>
+    <a href={pdf}>Open CV for printing</a>
+    <span><a href={pdf} download>Download CV (PDF)</a> · <time datetime={cv.pdf_updated}>{cv.pdf_updated}</time></span>
+  </> : <button hidden id="print-cv">Print CV</button>}
+</div>
+{profile.intro && <section><h2>Research interests</h2><p class="profile-intro">{profile.intro}</p></section>}
+{(['education','appointments'] as const).map(key=>cv[key].length>0 && <section><h2>{key==='education'?'Education':'Appointments'}</h2>{cv[key].map(e=><article><strong>{e.title}</strong><p>{[e.organization,e.dates].filter(Boolean).join(' · ')}</p>{e.description && <p>{e.description}</p>}</article>)}</section>)}
+{selected.length>0 && <section><h2>Selected publications</h2>{selected.map(p=><article><p><Byline authors={p.authors}/>. <a href={localUrl('/publications/'+p.slug+'/')}>{p.title}</a>. {[p.venue,p.year].filter(Boolean).join(', ')}.</p></article>)}<a href={localUrl('/publications')}>Publication archive →</a></section>}
+{awards.length>0 && <section id="awards"><h2>Awards and honors</h2>{[...awards].sort((a,b)=>(b.year??0)-(a.year??0)||a.title.localeCompare(b.title)).map(award=><AwardRow {award}/>)}</section>}
+{grants.length>0 && <section id="grants"><h2>Research grants</h2>{[...grants].sort((a,b)=>(b.award_year??0)-(a.award_year??0)).map(grant=><GrantRow {grant} {today} compact/>)}</section>}
+{(['teaching','service'] as const).map(key=>(cv[key].length>0||(key==='teaching'&&courses.length>0)) && <section><h2>{key==='teaching'?'Teaching':'Service'}</h2>{cv[key].map(e=><article><strong>{e.title}</strong><p>{[e.organization,e.dates].filter(Boolean).join(' · ')}</p>{e.description && <p>{e.description}</p>}</article>)}{key==='teaching' && courses.map(c=><p><a href={localUrl('/teaching/'+c.data.slug)}>{c.data.title}</a></p>)}</section>)}
+{cv.skills.length>0 && <section><h2>Technical skills</h2><ul>{cv.skills.map(s=><li>{s}</li>)}</ul></section>}
+</BaseLayout>
+<script>
+const button=document.querySelector<HTMLButtonElement>('#print-cv');
+if(button){button.hidden=false;button.addEventListener('click',()=>window.print());}
+</script>
+<style>.label{font:0.85rem ui-monospace,monospace}.actions{display:flex;align-items:center;gap:1rem;margin:1.5rem 0}section{max-width:68ch;margin-block:3rem}article{break-inside:avoid}button{cursor:pointer;padding:.5rem 1rem;border:1px solid currentColor}@media print{.actions{display:none}h2{break-after:avoid}section{margin-block:1.2rem}}</style>

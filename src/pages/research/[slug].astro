@@ -1,0 +1,21 @@
+---
+import {render} from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import {getVisibleProjects} from '../../lib/collections';
+import {getPortfolio} from '../../lib/portfolio';
+import {localUrl} from '../../lib/links';
+export async function getStaticPaths(){
+ return (await getVisibleProjects()).map(entry=>({params:{slug:entry.data.slug},props:{entry}}));
+}
+const {entry}=Astro.props;
+const {Content}=await render(entry);
+const {papers}=await getPortfolio();
+const relatedPapers=papers.filter(p=>entry.data.paper_ids.includes(p.id));
+---
+<ArticleLayout title={entry.data.title}>
+<a href={localUrl('/research')}>← Research</a>
+<h1>{entry.data.title}</h1>
+<p>{entry.data.theme.replaceAll('-',' ')} · {entry.data.status}</p>
+<Content/>
+{relatedPapers.length>0 && <section><h2>Publications</h2>{relatedPapers.map(p=><p><a href={localUrl('/publications/'+p.slug+'/')}>{p.title}</a></p>)}</section>}
+</ArticleLayout>

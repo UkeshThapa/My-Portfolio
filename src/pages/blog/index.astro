@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {getVisibleArticles,getVisibleCourses} from '../../lib/collections';
+import {localUrl} from '../../lib/links';
+import {preview} from '../../lib/visibility';
+const [entries,courses]=await Promise.all([getVisibleArticles(),getVisibleCourses()]);
+const posts=entries.map(e=>e.data).sort((a,b)=>b.published.localeCompare(a.published)||a.title.localeCompare(b.title));
+const years=[...new Set(posts.map(p=>p.published.slice(0,4)))];
+---
+<BaseLayout title="Blog"><h1>Blog</h1>
+{preview && <p class="lead">I use this space to work through questions that come up in the lab and the classroom. Wherever possible, I include a small example readers can run, change and challenge.</p>}
+{courses.length>0 && <a href={localUrl('/teaching/')}>Browse courses</a>}
+{years.map(year=><section><h2>{year}</h2><div>{posts.filter(p=>p.published.startsWith(year)).map(p=><article><h3><a href={localUrl('/blog/'+p.slug+'/')}>{p.title}</a></h3><p>{p.summary}</p><small><time datetime={p.published}>{p.published}</time>{p.topics.slice(0,3).map(t=>' · '+t.replaceAll('-',' '))}</small></article>)}</div></section>)}
+{!years.length && <p>No articles are published yet.</p>}</BaseLayout>
+<style>.lead{max-width:65ch}section{display:grid;grid-template-columns:96px minmax(0,1fr);border-top:1px solid var(--line);margin:2rem 0}section h2{margin-top:1.4rem}@media(max-width:600px){section{display:block}}</style>

@@ -1,0 +1,8 @@
+{
+ "papers":[
+ {"id":"sample-imaging","slug":"anatomical-order","title":"Checking anatomical order in partial spine scans","authors":[{"name":"Example Researcher"}],"venue":"Example Imaging Proceedings","year":2025,"doi":null,"summary":"How can a model flag vertebral labels that disagree with the visible anatomy?","draft":true},
+ {"id":"sample-signals","slug":"wearable-signals","title":"Learning from short segments of wearable ECG","authors":[{"name":"Example Researcher"}],"venue":"Example Signal Studies","year":2024,"doi":null,"summary":"A worked example of testing a signal classifier under changing recording conditions.","draft":true}],
+ "selectedIds":["sample-imaging","sample-signals"],
+ "grants":[{"id":"example-grant","title":"Partial observations in medical imaging","funder":"Example Research Fund","award_year":2025,"role":"Example investigator","start_date":null,"end_date":null,"status_override":"Active","paper_ids":["sample-imaging"],"project_slug":"vertebrae-segmentation","draft":true}],
+ "awards":[{"id":"example-award","title":"Example paper recognition","year":2025,"organization":"Example Imaging Proceedings","recipients":["Example Researcher"],"paper_id":"sample-imaging","show_on_home":true,"draft":true}]
+}

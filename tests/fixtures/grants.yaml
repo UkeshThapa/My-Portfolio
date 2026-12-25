@@ -1,0 +1,8 @@
+- id: fixture-grant
+  title: Example funding
+  funder: Example fund
+  role: Example investigator
+  award_year: 2025
+  orcid_put_code: "4"
+  paper_ids: [fixture-paper]
+  draft: false

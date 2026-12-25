@@ -1,0 +1,22 @@
+---
+import RecordDetails from './RecordDetails.astro';
+import {grantStatus,getPortfolio,type Grant} from '../../lib/portfolio';
+import {getVisibleProjects} from '../../lib/collections';
+import {localUrl} from '../../lib/links';
+interface Props { grant:Grant; today:string; compact?:boolean }
+const {grant,today,compact=false}=Astro.props;
+const status=grantStatus(grant,today);
+const project=(await getVisibleProjects()).find(p=>p.data.slug===grant.project_slug);
+const papers=(await getPortfolio()).papers.filter(p=>grant.paper_ids.includes(p.id));
+---
+<article class="grant" id={grant.id}>
+  <strong><a href={grant.title_url ?? localUrl('/grants/#'+grant.id)}>{grant.title}</a></strong>
+  <p>{[grant.award_year,grant.funder,grant.role,status].filter(Boolean).join(' · ')}</p>
+  {grant.public_amount!=null && grant.currency && <p>Grant amount: {grant.currency} {grant.public_amount.toLocaleString('en')}</p>}
+  {compact && (grant.start_date||grant.end_date) && <p>{[grant.start_date && 'From '+grant.start_date,grant.end_date && 'Through '+grant.end_date].filter(Boolean).join(' · ')}</p>}
+  {!compact && <><RecordDetails start={grant.start_date} end={grant.end_date} {papers}/>
+    {project && <p><a href={localUrl('/research/'+project.data.slug)}>{project.data.title}</a></p>}
+  </>}
+  {grant.evidence_url && <p><a href={grant.evidence_url}>Grant award announcement</a></p>}
+</article>
+<style>.grant{padding:1.15rem 0;border-bottom:1px solid var(--line);break-inside:avoid}.grant p{margin:.4rem 0;color:var(--muted)}</style>

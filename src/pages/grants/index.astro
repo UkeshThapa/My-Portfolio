@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GrantRow from '../../components/research/GrantRow.astro';
+import AwardRow from '../../components/research/AwardRow.astro';
+import {getPortfolio,grantStatus} from '../../lib/portfolio';
+const {grants,awards,today}=await getPortfolio();
+const years=[...new Set(grants.map(g=>g.award_year))].sort((a,b)=>(b??0)-(a??0));
+const newestAwards=[...awards].sort((a,b)=>(b.year??0)-(a.year??0)||a.title.localeCompare(b.title));
+---
+<BaseLayout title="Grants and Awards">
+<h1>Grants and Awards</h1>
+<nav aria-label="Page sections"><a href="#grants">Grants</a><a href="#awards">Awards</a></nav>
+<section id="grants">
+  <h2>Grants</h2>
+  {!years.length && <p>No public grants are listed yet.</p>}
+  {years.map(year=><div class="year"><h3>{year??'Year unavailable'}</h3><div>{grants.filter(g=>g.award_year===year).sort((a,b)=>Number(grantStatus(b,today)==='Active')-Number(grantStatus(a,today)==='Active')||a.title.localeCompare(b.title)).map(grant=><GrantRow {grant} {today}/>)}</div></div>)}
+</section>
+<section id="awards">
+  <h2>Awards</h2>
+  {newestAwards.length ? newestAwards.map(award=><AwardRow {award}/>) : <p>No public awards are listed yet.</p>}
+</section>
+</BaseLayout>
+<style>
+nav{display:flex;gap:1.5rem}
+section{margin-block:2.5rem}
+.year{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:1rem;border-top:1px solid var(--line)}
+.year h3{font:1rem ui-monospace,monospace;padding-top:1.2rem;margin:0}
+@media(max-width:550px){.year{display:block}}
+</style>

@@ -1,0 +1,6 @@
+- id: doi:10.1109/access.2025.3576295
+  doi: 10.1109/access.2025.3576295
+  dataset_url: https://github.com/AI-research-center/Leveraging-UAV-Data-and-Deep-learning-Models-for-Detecting-Waste-in-Rivers#dataset-access
+- id: doi:10.3390/s25216590
+  doi: 10.3390/s25216590
+  dataset_url: https://physionet.org/content/challenge-2017/1.0.0/

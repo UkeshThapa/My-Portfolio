@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {getVisibleProjects} from '../../lib/collections';
+import {preview} from '../../lib/visibility';
+import {localUrl} from '../../lib/links';
+const projects=await getVisibleProjects();
+const statuses=[...new Set(projects.map(p=>p.data.status))].sort((a,b)=>Number(a==='completed')-Number(b==='completed')||Number(b==='ongoing')-Number(a==='ongoing'));
+---
+<BaseLayout title="Research">
+<h1>Research</h1>
+{preview && <div class="statement"><h2>What can a model infer from a partial view?</h2>
+<p>A CT scan can show only part of the spine. A model may outline each visible vertebra accurately and still assign the wrong anatomical names. Which parts of a prediction come from the image, and which depend on assumptions about what lies beyond its boundaries?</p>
+<p>Wearable ECG recordings raise a related question. A short segment contains information about a person’s heartbeat, but movement and recording conditions can change what the model sees. I want to understand which patterns remain useful when those conditions change.</p>
+<p>My longer-term interest is in agents that can choose what to observe next. I want to begin with small, controlled experiments where I can vary an agent’s prior knowledge and measure how it changes exploration and learning.</p></div>}
+{statuses.map(s=><section id={s===statuses[0]?'projects':undefined}><h2 class="status">{s} projects</h2>{projects.filter(p=>p.data.status===s).map(({data})=><article><small>{data.theme.replaceAll('-',' ')}</small><h3><a href={localUrl('/research/'+data.slug)}>{data.title}</a></h3>{data.summary && <p>{data.summary}</p>}</article>)}</section>)}
+{!projects.length && <p>No reviewed research projects are listed yet.</p>}
+</BaseLayout>
+<style>.statement{max-width:68ch}section{margin:3rem 0}.status::first-letter,small::first-letter{text-transform:uppercase}small{display:block;color:var(--muted)}</style>

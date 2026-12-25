@@ -1,0 +1,29 @@
+name: Release accepted portfolio
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency: portfolio-release
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci && npm run check && npm test && npm run build
+        env:
+          PORTFOLIO_BASE: ${{ vars.PORTFOLIO_BASE }}
+          PORTFOLIO_SITE: ${{ vars.PORTFOLIO_SITE }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: github-pages
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/deploy-pages@v4
