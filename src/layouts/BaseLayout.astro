@@ -22,6 +22,7 @@ const canonical=Astro.site && new URL(Astro.url.pathname,Astro.site);
 const base=localUrl('/');
 ---
 <!doctype html><html lang="en" data-base={base}><head>
+<link rel="icon" type="image/svg+xml" href={localUrl('/neuron.svg')}/>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <script is:inline>(()=>{try{const theme=localStorage.getItem('portfolio-theme:'+document.documentElement.dataset.base);if(theme==='dark'||theme==='light') document.documentElement.dataset.theme=theme}catch{}})()</script>
 <title>{title.includes(profile.name)?title:title+' · '+profile.name}</title><meta name="description" content={description}/>{canonical&&<link rel="canonical" href={canonical}/>}
