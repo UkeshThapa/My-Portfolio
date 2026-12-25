@@ -1,0 +1,18 @@
+---
+import type {Paper} from '../../lib/portfolio';
+interface Props {start?:string|null; end?:string|null; papers:Paper[]; hideMissingDates?:boolean}
+const {start,end,papers,hideMissingDates=false}=Astro.props;
+const dates=[{label:'Start date',value:start},{label:'End date',value:end}]
+  .filter(date=>date.value || !hideMissingDates);
+const dois=papers.flatMap(p=>p.doi ? [p.doi] : []);
+---
+<dl>
+  {dates.map(({label,value})=><div><dt>{label}</dt><dd>{value ? <time datetime={value}>{value}</time> : 'Not listed'}</dd></div>)}
+  <div><dt>Paper DOI</dt><dd>{dois.length ? dois.map(doi=><a href={'https://doi.org/'+doi}>{doi}</a>) : 'Not listed'}</dd></div>
+</dl>
+<style>
+dl{display:flex;flex-wrap:wrap;gap:1rem 2rem;margin:1rem 0}
+dt{font-size:.85rem;color:var(--muted)}
+dd{margin:0;overflow-wrap:anywhere}
+dd a{display:block}
+</style>

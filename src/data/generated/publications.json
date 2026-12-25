@@ -1,0 +1,190 @@
+[
+  {
+    "id": "doi:10.1109/access.2025.3576295",
+    "slug": "leveraging-uav-data-and-deep-learning-models-for-detecting-waste-in-rivers",
+    "title": "Leveraging UAV Data and Deep Learning Models for Detecting Waste in Rivers",
+    "authors": [
+      {
+        "name": "Bipun Man Pati",
+        "orcid": "https://orcid.org/0000-0002-3378-2411"
+      },
+      {
+        "name": "Bishnu Khadka",
+        "orcid": "https://orcid.org/0009-0007-3860-1935"
+      },
+      {
+        "name": "Ukesh Thapa",
+        "orcid": "https://orcid.org/0009-0001-4008-534X"
+      },
+      {
+        "name": "Sujay Kumar Pal",
+        "orcid": "https://orcid.org/0009-0000-3987-0263"
+      },
+      {
+        "name": "Subarna Sakya"
+      },
+      {
+        "name": "Anup Shrestha",
+        "orcid": "https://orcid.org/0009-0003-4255-9291"
+      },
+      {
+        "name": "Hemant Joshi"
+      },
+      {
+        "name": "Dhiraj Pyakurel",
+        "orcid": "https://orcid.org/0009-0004-6873-1130"
+      },
+      {
+        "name": "Prem Chandra Roy"
+      }
+    ],
+    "year": 2025,
+    "venue": "IEEE Access",
+    "doi": "10.1109/access.2025.3576295",
+    "draft": false,
+    "dataset_url": "https://github.com/AI-research-center/Leveraging-UAV-Data-and-Deep-learning-Models-for-Detecting-Waste-in-Rivers#dataset-access"
+  },
+  {
+    "id": "doi:10.1109/ismict64722.2025.11059417",
+    "slug": "enhanced-ecg-classification-using-a-hybrid-signal-processing-framework",
+    "title": "Enhanced ECG Classification using a Hybrid Signal Processing Framework",
+    "authors": [
+      {
+        "name": "Bipun Man Pati"
+      },
+      {
+        "name": "Ukesh Thapa"
+      },
+      {
+        "name": "Attaphongse Taparugssanagorn"
+      },
+      {
+        "name": "Lorenzo Mucchi"
+      }
+    ],
+    "year": 2025,
+    "venue": "2025 19th International Symposium on Medical Information and Communication Technology (ISMICT)",
+    "doi": "10.1109/ismict64722.2025.11059417",
+    "draft": false,
+    "published": "2025-05-28"
+  },
+  {
+    "id": "doi:10.3126/jost.v5i1.92659",
+    "slug": "a-comparative-analysis-of-image-captioning-in-nepali-language-using-deep-learning",
+    "title": "A Comparative Analysis of Image Captioning in Nepali Language Using Deep Learning",
+    "authors": [
+      {
+        "name": "Prabhas Parajuli"
+      },
+      {
+        "name": "Sumita Dangal"
+      },
+      {
+        "name": "Prafulla Shrestha"
+      },
+      {
+        "name": "Saru Pradhan"
+      },
+      {
+        "name": "Bipun Man Pati"
+      },
+      {
+        "name": "Ukesh Thapa"
+      }
+    ],
+    "year": 2026,
+    "venue": "Journal of Science and Technology",
+    "doi": "10.3126/jost.v5i1.92659",
+    "draft": false,
+    "published": "2026-04-20"
+  },
+  {
+    "id": "doi:10.3390/app142210461",
+    "slug": "robust-human-activity-recognition-for-intelligent-transportation-systems-using-smartphone-sensors-a-position-independent-approach",
+    "title": "Robust Human Activity Recognition for Intelligent Transportation Systems Using Smartphone Sensors: A Position-Independent Approach",
+    "authors": [
+      {
+        "name": "John Benedict Lazaro Bernardo",
+        "orcid": "https://orcid.org/0009-0005-6077-3632"
+      },
+      {
+        "name": "Attaphongse Taparugssanagorn",
+        "orcid": "https://orcid.org/0000-0002-5991-8858"
+      },
+      {
+        "name": "Hiroyuki Miyazaki",
+        "orcid": "https://orcid.org/0000-0001-7262-4566"
+      },
+      {
+        "name": "Bipun Man Pati",
+        "orcid": "https://orcid.org/0000-0002-3378-2411"
+      },
+      {
+        "name": "Ukesh Thapa",
+        "orcid": "https://orcid.org/0009-0001-4008-534X"
+      }
+    ],
+    "year": 2024,
+    "venue": "Applied Sciences",
+    "doi": "10.3390/app142210461",
+    "draft": false,
+    "published": "2024-11-13"
+  },
+  {
+    "id": "doi:10.3390/s25216590",
+    "slug": "generalizable-hybrid-wavelet-deep-learning-architecture-for-robust-arrhythmia-detection-in-wearable-ecg-monitoring",
+    "title": "Generalizable Hybrid Wavelet–Deep Learning Architecture for Robust Arrhythmia Detection in Wearable ECG Monitoring",
+    "authors": [
+      {
+        "name": "Ukesh Thapa",
+        "orcid": "https://orcid.org/0009-0001-4008-534X"
+      },
+      {
+        "name": "Bipun Man Pati",
+        "orcid": "https://orcid.org/0000-0002-3378-2411"
+      },
+      {
+        "name": "Attaphongse Taparugssanagorn",
+        "orcid": "https://orcid.org/0000-0002-5991-8858"
+      },
+      {
+        "name": "Lorenzo Mucchi",
+        "orcid": "https://orcid.org/0000-0001-6389-0221"
+      }
+    ],
+    "year": 2025,
+    "venue": "Sensors",
+    "doi": "10.3390/s25216590",
+    "draft": false,
+    "published": "2025-10-26",
+    "dataset_url": "https://physionet.org/content/challenge-2017/1.0.0/"
+  },
+  {
+    "id": "doi:10.3390/w16152095",
+    "slug": "comparative-analysis-of-snowmelt-driven-streamflow-forecasting-using-machine-learning-techniques",
+    "title": "Comparative Analysis of Snowmelt-Driven Streamflow Forecasting Using Machine Learning Techniques",
+    "authors": [
+      {
+        "name": "Ukesh Thapa",
+        "orcid": "https://orcid.org/0009-0001-4008-534X"
+      },
+      {
+        "name": "Bipun Man Pati"
+      },
+      {
+        "name": "Samit Thapa"
+      },
+      {
+        "name": "Dhiraj Pyakurel"
+      },
+      {
+        "name": "Anup Shrestha"
+      }
+    ],
+    "year": 2024,
+    "venue": "Water",
+    "doi": "10.3390/w16152095",
+    "draft": false,
+    "published": "2024-07-25"
+  }
+]

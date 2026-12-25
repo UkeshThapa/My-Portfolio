@@ -1,0 +1,52 @@
+---
+import type { Paper } from '../../lib/portfolio';
+import { citation } from '../../features/papers/archive';
+import records from '../../data/generated/publication-details.json';
+interface Props { paper: Paper }
+interface Metadata {
+  bibtex?: string;
+  abstract?: string;
+  abstractSource?: string;
+  keywords?: string[];
+  keywordSource?: string;
+}
+const { paper } = Astro.props;
+const details = paper.doi && (records as Record<string, Metadata>)[paper.doi.toLowerCase()] || {};
+const bibUrl = paper.doi && 'https://api.crossref.org/works/' + encodeURI(paper.doi) + '/transform/application/x-bibtex';
+---
+<section>
+  <h2>Abstract</h2>
+  <p>{details.abstract || 'Abstract unavailable.'}</p>
+  {details.abstractSource && <a href={details.abstractSource}>Abstract source</a>}
+</section>
+<section>
+  <h2>Keywords</h2>
+  <p>{details.keywords?.join(' · ') || 'Keywords unavailable.'}</p>
+  {details.keywordSource && <a href={details.keywordSource}>Keyword source</a>}
+</section>
+<section id="cite">
+  <h2>Cite</h2>
+  {details.bibtex ? <>
+    <pre><code>{details.bibtex}</code></pre>
+    <button id="copy" hidden>Copy BibTeX</button>
+    <span role="status"></span>
+  </> : <p>{citation(paper)}</p>}
+  {bibUrl && <a href={bibUrl}>BibTeX from Crossref</a>}
+</section>
+<script>
+const copy=document.querySelector<HTMLButtonElement>('#copy');
+if(copy && navigator.clipboard?.writeText){
+  copy.hidden=false;
+  copy.onclick=async()=>{
+    const status=document.querySelector('#cite [role=status]')!;
+    try {
+      await navigator.clipboard.writeText(document.querySelector('#cite code')!.textContent!);
+      status.textContent='Copied.';
+    } catch { status.textContent='Select the citation to copy it.'; }
+  };
+}
+</script>
+<style>
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+button{text-decoration:underline;margin-inline-end:1rem}
+</style>

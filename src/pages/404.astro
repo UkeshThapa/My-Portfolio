@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {getCVDownload} from '../lib/portfolio';
+import {localUrl} from '../lib/links';
+const pdf=getCVDownload();
+---
+<BaseLayout title="Page not found"><h1>Page not found</h1><p>This address doesn’t lead to a portfolio page.</p><p><a href={localUrl('/')}>Return to Ukesh’s homepage</a> {pdf && <>· <a href={pdf} download>Download CV</a></>}</p></BaseLayout>

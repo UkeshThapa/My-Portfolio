@@ -1,0 +1,117 @@
+{
+  "10.1109/access.2025.3576295": {
+    "abstract": "The growing problem of riverine waste pollution threatens water sustainability in Nepal, which is driven largely by rapid urban development and inadequate waste management. This study presents the first comparative evaluation of object detection and segmentation models for automated waste detection using novel datasets of UAV-captured imagery. We introduce four datasets, two for object detection and two segmentation in Bishnumati and Bagmati river. We evaluated three training strategies—training from scratch, full-model fine-tuning, and fine-tuning with frozen layers—and assessed model generalizability through cross-river transfer learning. The study showed that fine-tuning pretrained weights is a better approach for training segmentation models, whereas freezing pretrained backbone layers is better for object detection. DeepLabv3+, trained by fine-tuning pretrained models, performed better than object detection models for waste detection, with precision and recall scores of 0.915 and 0.934 for Bagmati, and 0.913 and 0.939 for Bishnumati. Furthermore, transfer learning across locations improves object detection mAP scores and refines segmentation mask predictions, thereby uncovering previously undetected waste items. The transfer learning fine-tuned DeepLabv3+ model obtained an mIoU score of 0.849 for Bagmati to Bishnumati and 0.841 for Bishnumati to Bagmati transfer learning. Our novel datasets and our methodological blueprint for optimizing deep learning training strategies in riverine environments offer a scalable and adaptable pipeline for automated waste monitoring in riverine environments, particularly valuable for regions with limited surveying infrastructure and for geographically proximate rivers where transfer learning can be effectively applied.",
+    "abstractSource": "https://openalex.org/W4410949928",
+    "bibtex": "@article{Man_Pati_2025, title={Leveraging UAV Data and Deep Learning Models for Detecting Waste in Rivers}, volume={13}, ISSN={2169-3536}, url={http://dx.doi.org/10.1109/access.2025.3576295}, DOI={10.1109/access.2025.3576295}, journal={IEEE Access}, publisher={Institute of Electrical and Electronics Engineers (IEEE)}, author={Man Pati, Bipun and Khadka, Bishnu and Thapa, Ukesh and Kumar Pal, Sujay and Sakya, Subarna and Shrestha, Anup and Joshi, Hemant and Pyakurel, Dhiraj and Chandra Roy, Prem}, year={2025}, pages={99603–99627} }",
+    "keywordSource": "https://openalex.org/W4410949928",
+    "keywords": [
+      "river pollution",
+      "UAV imagery",
+      "object detection",
+      "semantic segmentation",
+      "transfer learning",
+      "fine-tuning",
+      "DeepLabV3+",
+      "Bagmati River",
+      "waste monitoring",
+      "waste management"
+    ]
+  },
+  "10.1109/ismict64722.2025.11059417": {
+    "abstract": "Accurate Electrocardiogram (ECG) classification is crucial for real-time cardiac monitoring. This study integrates static and wavelet-based scattering transform features to classify four heart rhythms: normal (N), other (O), atrial fibrillation (A), and noisy signals (~). Extracted features include mean, standard deviation, root mean square, skewness, kurtosis, and band power. The Symlet-2 wavelet, chosen for its symmetry, enhances classification accuracy by optimizing decomposition levels to balance feature retention and noise reduction. Zero-padding or symmetric padding mitigates boundary effects, preserving feature integrity. We evaluate LSTM, CNN-LSTM, TCN, and Transformer models using 5-fold cross-validation on the imbalanced PhysioNet 2017 dataset, employing F1-score and AUC-ROC metrics. Feature extraction improves accuracy, with CNN-LSTM achieving 66.83% accuracy, an F1-score of 0.67, and an AUC of 0.75–0.82. LSTM and TCN show moderate performance (F1-score 0.59, AUC 0.52–0.72). Without feature extraction, all models perform worse, though CNN-LSTM remains the best (AUC 0.67–0.83). Feature extraction also reduces inference time from 274.40s to 155.94s. Data augmentation (time warping, jittering, time masking, magnitude warping, scaling, cropping) further improves CNN-LSTM performance for Classes N, A, and O, though Class ~remains unaffected. These results underscore the effectiveness of hybrid feature extraction and augmentation in enhancing ECG classification for real-time health monitoring.",
+    "abstractSource": "https://openalex.org/W4411949489",
+    "bibtex": "@inproceedings{Pati_2025, title={Enhanced ECG Classification using a Hybrid Signal Processing Framework}, url={http://dx.doi.org/10.1109/ismict64722.2025.11059417}, DOI={10.1109/ismict64722.2025.11059417}, booktitle={2025 19th International Symposium on Medical Information and Communication Technology (ISMICT)}, publisher={IEEE}, author={Pati, Bipun Man and Thapa, Ukesh and Taparugssanagorn, Attaphongse and Mucchi, Lorenzo}, year={2025}, month=May, pages={1–6} }",
+    "keywordSource": "https://openalex.org/W4411949489",
+    "keywords": [
+      "ECG classification",
+      "atrial fibrillation detection",
+      "wavelet scattering transform",
+      "CNN-LSTM",
+      "temporal convolutional network",
+      "transformer models",
+      "data augmentation",
+      "real-time cardiac monitoring",
+      "class imbalance"
+    ]
+  },
+  "10.3126/jost.v5i1.92659": {
+    "abstract": "Image captioning incorporates the knowledge of both image processing and Natural Language Processing (NLP). The complexity of Nepali grammar, written in the Devanagari script, presents a significant challenge in generating a grammatically correct description from an image. Challenges arise from both the morphological richness and free word order of Nepali grammar, as well as the intricacies of the Devanagari script. This work presents a comparative analysis of deep learning architectures for sequence modeling, with a particular emphasis on Transformer-based and Long Short-Term Memory (LSTM)-based models. In particular, we assess the effectiveness of feature extractors combined with sequential processors, such as Convolutional Neural Network (CNN)+Transformer, VGG16+LSTM, ResNet101+LSTM, EfficientNetB0+LSTM, Vision Transformer (ViT)+Transformer, and Global Context Vision Transformer (GCViT)+Transformer. The models are rigorously assessed on a Nepali-language captioning dataset using a comprehensive set of performance metrics: BLEU-1, BLEU-2, BLEU-3, and BLEU-4 for n-gram-based linguistics, along with METEOR. Results indicate that LSTM-based models consistently outperform their Transformer-based counterparts across all metrics, achieving higher BLEU scores and superior METEOR scores. In particular, the ResNet101-LSTM demonstrates particularly strong performance, suggesting the efficacy of end-to-end attention-based architectures is not always guaranteed in Transformer-based models while dealing with smaller datasets. The findings provide clear empirical benchmarks for model selection in Nepali language image captioning, highlighting the superior capability of LSTM-based approaches in generating linguistically accurate and semantically rich captions, which is vital for enhancing accessibility and digital inclusion for Nepali-speaking communities.",
+    "abstractSource": "https://openalex.org/W7154990830",
+    "bibtex": "@article{Parajuli_2026, title={A Comparative Analysis of Image Captioning in Nepali Language Using Deep Learning}, volume={5}, ISSN={2362-1443}, url={http://dx.doi.org/10.3126/jost.v5i1.92659}, DOI={10.3126/jost.v5i1.92659}, number={1}, journal={Journal of Science and Technology}, publisher={Nepal Journals Online (JOL)}, author={Parajuli, Prabhas and Dangal, Sumita and Shrestha, Prafulla and Pradhan, Saru and Pati, Bipun Man and Thapa, Ukesh}, year={2026}, month=Apr, pages={7–12} }",
+    "keywordSource": "https://openalex.org/W7154990830",
+    "keywords": [
+      "image captioning",
+      "Nepali language",
+      "Devanagari script",
+      "LSTM",
+      "transformer models",
+      "ResNet-101",
+      "VGG16",
+      "EfficientNetB0",
+      "vision transformer",
+      "CNN-Transformer",
+      "BLEU",
+      "meteors",
+      "low-resource languages",
+      "morphological complexity",
+      "word order"
+    ]
+  },
+  "10.3390/app142210461": {
+    "abstract": "This study explores Human Activity Recognition (HAR) using smartphone sensors to address the challenges posed by position-dependent datasets. We propose a position-independent system that leverages data from accelerometers, gyroscopes, linear accelerometers, and gravity sensors collected from smartphones placed either on the chest or in the left/right leg pocket. The performance of traditional machine learning algorithms (Decision Trees (DT), K-Nearest Neighbors (KNN), Random Forest (RF), Support Vector Classifier (SVC), and XGBoost) is compared against deep learning models (Gated Recurrent Unit (GRU), Long Short-Term Memory (LSTM), Temporal Convolutional Networks (TCN), and Transformer models) under two sensor configurations. Our findings highlight that the Temporal Convolutional Network (TCN) model consistently outperforms other models, particularly in the four-sensor non-overlapping configuration, achieving the highest accuracy of 97.70%. Deep learning models such as LSTM, GRU, and Transformer also demonstrate strong performance, showcasing their effectiveness in capturing temporal dependencies in HAR tasks. Traditional machine learning models, including RF and XGBoost, provide reasonable performance but do not match the accuracy of deep learning models. Additionally, incorporating data from linear accelerometers and gravity sensors led to slight improvements over using accelerometer and gyroscope data alone. This research enhances the recognition of passenger behaviors for intelligent transportation systems, contributing to more efficient congestion management and emergency response strategies.",
+    "abstractSource": "https://api.crossref.org/works/10.3390/app142210461",
+    "bibtex": "@article{Bernardo_2024, title={Robust Human Activity Recognition for Intelligent Transportation Systems Using Smartphone Sensors: A Position-Independent Approach}, volume={14}, ISSN={2076-3417}, url={http://dx.doi.org/10.3390/app142210461}, DOI={10.3390/app142210461}, number={22}, journal={Applied Sciences}, publisher={MDPI AG}, author={Bernardo, John Benedict Lazaro and Taparugssanagorn, Attaphongse and Miyazaki, Hiroyuki and Pati, Bipun Man and Thapa, Ukesh}, year={2024}, month=Nov, pages={10461} }",
+    "keywordSource": "https://openalex.org/W4404304739",
+    "keywords": [
+      "human activity recognition",
+      "smartphone sensors",
+      "accelerometer",
+      "gyroscope",
+      "linear accelerometers",
+      "gravity sensor",
+      "temporal convolutional network",
+      "LSTM",
+      "gated recurrent unit",
+      "transformer models",
+      "intelligent transportation systems"
+    ]
+  },
+  "10.3390/s25216590": {
+    "abstract": "This paper investigates Electrocardiogram (ECG) rhythm classification using a progressive deep learning framework that combines time–frequency representations with complementary hand-crafted features. In the first stage, ECG signals from the PhysioNet Challenge 2017 dataset are transformed into scalograms and input to diverse architectures, including Simple Convolutional Neural Network (SimpleCNN), Residual Network with 18 Layers (ResNet-18), Convolutional Neural Network-Transformer (CNNTransformer), and Vision Transformer (ViT). ViT achieved the highest accuracy (0.8590) and F1-score (0.8524), demonstrating the feasibility of pure image-based ECG analysis, although scalograms alone showed variability across folds. In the second stage, scalograms were fused with scattering and statistical features, enhancing robustness and interpretability. FusionViT without dimensionality reduction achieved the best performance (accuracy = 0.8623, F1-score = 0.8528), while Fusion ResNet-18 offered a favorable trade-off between accuracy (0.8321) and inference efficiency (0.016 s per sample). The application of Principal Component Analysis (PCA) reduced the dimensionality of the feature from 509 to 27, reducing the computational cost while maintaining competitive performance (FusionViT precision = 0.8590). The results highlight a trade-off between efficiency and fine-grained temporal resolution. Training-time augmentations mitigated class imbalance, enabling lightweight inference (0.006–0.043 s per sample). For real-world use, the framework can run on wearable ECG devices or mobile health apps. Scalogram transformation and feature extraction occur on-device or at the edge, with efficient models like ResNet-18 enabling near real-time monitoring. Abnormal rhythm alerts can be sent instantly to users or clinicians. By combining visual and statistical signal features, optionally reduced with PCA, the framework achieves high accuracy, robustness, and efficiency for practical deployment.",
+    "abstractSource": "https://api.crossref.org/works/10.3390/s25216590",
+    "bibtex": "@article{Thapa_2025, title={Generalizable Hybrid Wavelet–Deep Learning Architecture for Robust Arrhythmia Detection in Wearable ECG Monitoring}, volume={25}, ISSN={1424-8220}, url={http://dx.doi.org/10.3390/s25216590}, DOI={10.3390/s25216590}, number={21}, journal={Sensors}, publisher={MDPI AG}, author={Thapa, Ukesh and Pati, Bipun Man and Taparugssanagorn, Attaphongse and Mucchi, Lorenzo}, year={2025}, month=Oct, pages={6590} }",
+    "keywordSource": "https://openalex.org/W4415650260",
+    "keywords": [
+      "arrhythmia detection",
+      "ECG rhythm classification",
+      "wearable ECG monitoring",
+      "scalogram",
+      "time-frequency representation",
+      "vision transformer",
+      "ResNet-18",
+      "feature fusion",
+      "principal component analysis",
+      "edge deployment",
+      "mobile health",
+      "class imbalance"
+    ]
+  },
+  "10.3390/w16152095": {
+    "abstract": "The rapid advancement of machine learning techniques has led to their widespread application in various domains, including water resources. However, snowmelt modeling remains an area that has not been extensively explored. In this study, we propose a state-of-the-art (SOTA) deep learning sequential model, leveraging a Temporal Convolutional Network (TCN), for snowmelt forecasting of the Hindu Kush Himalayan (HKH) region. To evaluate the performance of our proposed model, we conducted a comparative analysis with other popular models, including Support Vector Regression (SVR), Long Short-Term Memory (LSTM), and Transformer models. Furthermore, nested cross-validation (CV) was used with five outer folds and three inner folds, and hyperparameter tuning was performed on the inner folds. To evaluate the performance of the model, the Mean Absolute Error (MAE), Root-Mean-Square Error (RMSE), R square (R2), Kling–Gupta Efficiency (KGE), and Nash–Sutcliffe Efficiency (NSE) were computed for each outer fold. The average metrics revealed that the TCN outperformed the other models, with an average MAE of 0.011, RMSE of 0.023, R2 of 0.991, KGE of 0.992, and NSE of 0.991 for one-day forecasts of streamflow. The findings of this study demonstrate the effectiveness of the proposed deep learning model as compared to traditional machine learning approaches for snowmelt-driven streamflow forecasting. Moreover, the superior performance of this TCN highlights its potential as a promising deep learning model for similar hydrological applications.",
+    "abstractSource": "https://api.crossref.org/works/10.3390/w16152095",
+    "bibtex": "@article{Thapa_2024, title={Comparative Analysis of Snowmelt-Driven Streamflow Forecasting Using Machine Learning Techniques}, volume={16}, ISSN={2073-4441}, url={http://dx.doi.org/10.3390/w16152095}, DOI={10.3390/w16152095}, number={15}, journal={Water}, publisher={MDPI AG}, author={Thapa, Ukesh and Pati, Bipun Man and Thapa, Samit and Pyakurel, Dhiraj and Shrestha, Anup}, year={2024}, month=July, pages={2095} }",
+    "keywordSource": "https://openalex.org/W4400981655",
+    "keywords": [
+      "snowmelt runoff",
+      "streamflow forecasting",
+      "temporal convolutional network",
+      "deep learning",
+      "Hindu Kush Himalayan region",
+      "support vector regression",
+      "long short-term memory",
+      "transformer models",
+      "nested cross-validation",
+      "hydrological modeling"
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+---
+import Byline from "../../components/papers/Byline.astro";
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PaperRow from '../../components/papers/PaperRow.astro';
+import {getPortfolio,getProfile} from '../../lib/portfolio';
+import {byDate,fold,yearOrder} from '../../features/papers/archive';
+import {getUnderReview} from '../../lib/manuscripts';
+const manuscripts=await getUnderReview();
+const scholar=getProfile().links.find(link=>link.label==='Google Scholar');
+const {papers,awards,selectedIds,lastSync}=await getPortfolio();
+const years=Array.from(new Set(papers.map(p=>String(p.year ?? 'unknown')))).sort(yearOrder);
+const limit=4;
+const chronological=[...papers].sort((a,b)=>(b.year??0)-(a.year??0)||byDate(a,b));
+const defaultIds=new Set([...new Set([...selectedIds,...chronological.map(p=>p.id)])].slice(0,limit));
+const label=(year:string)=>year==='unknown'?'Year unavailable':year;
+---
+<BaseLayout title="Publications">
+<h1>Publications</h1>
+{scholar && <p><a href={scholar.url}>View publications on Google Scholar</a></p>}
+{manuscripts.length>0 && <p><a href="#under-review">Under review ({manuscripts.length}) ↓</a></p>}
+{papers.length ? <>
+<p>{papers.length} {papers.length===1?'publication':'publications'}{lastSync && ' · Updated '+lastSync.slice(0,10)}</p>
+<form id="filters" hidden role="search" aria-label="Publication filters">
+  <label>Search publications<input type="search" name="q" placeholder="Title, author or venue" /></label>
+  <label>Year<select aria-label="Year" name="year"><option value="">All years</option>{years.map(y=><option value={y}>{label(y)}</option>)}</select></label>
+  {selectedIds.length>0 && <label>Paper list<select name="selected"><option value="">All papers</option><option value="1">Selected papers</option></select></label>}
+  <label>Sort<select name="sort"><option value="">Newest first</option><option value="oldest">Oldest first</option></select></label>
+  <button type="reset">Reset</button>
+</form>
+<nav class="years" aria-label="Publication years">{years.map(y=><a data-jump={y} href={'#year-'+y}>{label(y)}</a>)}</nav>
+<p role="status" id="matches"></p>
+<div id="year-groups">{years.map(y=><section data-year={y}>
+  <h2 id={'year-'+y}>{label(y)}</h2>
+  <div>{papers.filter(p=>String(p.year ?? 'unknown')===y).sort(byDate).map(paper=><div data-entry data-default={defaultIds.has(paper.id)?"1":undefined} data-text={fold([paper.title,paper.venue,...paper.authors.map(a=>a.name)].join(' '))} data-date={paper.published || ''} data-selected={selectedIds.includes(paper.id)?'1':''}><PaperRow paper={paper} selected={selectedIds.includes(paper.id)} awards={awards}/></div>)}</div>
+</section>)}</div>
+{papers.length>limit && <p id="archive-toggle" hidden><a href="?view=all">Show all {papers.length} publications</a></p>}
+</> : <p>No published papers are listed yet.</p>}
+{manuscripts.length>0 && <section id="under-review">
+  <h2>Under review</h2>
+  {manuscripts.map(m=><article id={m.id}><h3>{m.title}</h3><p><Byline authors={m.authors}/></p>{m.preprint_url && <a href={m.preprint_url}>Read the preprint</a>}</article>)}
+</section>}
+</BaseLayout>
+<script>
+import {fold,yearOrder} from '../../features/papers/archive';
+const form=document.querySelector<HTMLFormElement>('#filters');
+if(form){
+ const controls=Array.from(form.querySelectorAll<HTMLInputElement|HTMLSelectElement>('input,select'));
+ const groups=Array.from(document.querySelectorAll<HTMLElement>('[data-year]'));
+ const jumps=Array.from(document.querySelectorAll<HTMLElement>('[data-jump]'));
+ function apply(){
+   const params=new URLSearchParams(location.search);
+   controls.forEach(control=>{control.value=params.get(control.name) || ''; if(!control.value)control.value='';});
+   const {q:query,year,selected,sort}=Object.fromEntries(controls.map(c=>[c.name,c.value]));
+   const filtering=controls.some(c=>c.value);
+   const expanded=params.get('view')==='all'||/^#(?:year|cite|paper)-/.test(location.hash);
+   const toggle=document.querySelector<HTMLElement>('#archive-toggle');
+   if(toggle){
+     toggle.hidden=filtering;
+     const link=toggle.querySelector('a')!;
+     if(!link.dataset.fullLabel) link.dataset.fullLabel=link.textContent!;
+     link.textContent=expanded?'Show fewer publications':link.dataset.fullLabel;
+     link.href=expanded?location.pathname:'?view=all';
+   }
+   let total=0;
+   for(const group of groups.slice().sort((a,b)=>yearOrder(a.dataset.year!,b.dataset.year!,sort==='oldest'))){
+     let visible=0;
+     const entries=Array.from(group.querySelectorAll<HTMLElement>('[data-entry]'));
+     entries.sort((a,b)=>{
+       const x=a.dataset.date!, y=b.dataset.date!;
+       if(!!x!==!!y)return x?-1:1;
+       return sort==='oldest'?x.localeCompare(y):y.localeCompare(x);
+     });
+     for(const entry of entries){
+       entry.hidden=!!((!filtering && !expanded && !entry.dataset.default)||(year && year!==group.dataset.year)||(selected && !entry.dataset.selected)||!entry.dataset.text!.includes(fold(query)));
+       if(!entry.hidden)visible++;
+       entry.parentElement!.append(entry);
+     }
+     group.hidden=!visible;
+     const jump=jumps.find(link=>link.dataset.jump===group.dataset.year);
+     if(jump){
+       jump.hidden=filtering && !visible;
+       (jump as HTMLAnchorElement).href=(filtering?'':'?view=all')+'#year-'+group.dataset.year;
+     }
+     group.parentElement!.append(group);
+     total+=visible;
+   }
+   document.getElementById('matches')!.textContent=controls.some(c=>c.value)?(total?total+' matching '+(total===1?'paper':'papers'):'No papers match these filters'):'';
+ }
+ function update(reset=false){
+   const url=new URL(location.href);
+   if(reset){url.searchParams.delete('selected');url.searchParams.delete('view');url.hash='';}
+   controls.forEach(c=>{if(reset||!c.value)url.searchParams.delete(c.name);else url.searchParams.set(c.name,c.value);});
+   if(url.href!==location.href)history.pushState(null,'',url);
+   apply();
+ }
+ form.hidden=false;
+ form.addEventListener('input',()=>update());
+ form.addEventListener('submit',event=>{event.preventDefault();update();});
+ form.addEventListener('reset',event=>{event.preventDefault();update(true);});
+ window.addEventListener('popstate',apply);
+ apply();
+}
+</script>
+<style>
+#filters:not([hidden]) {
+  display:flex; flex-wrap:wrap; align-items:end; gap:.875rem;
+  margin:2rem 0 1rem; padding:1rem 0; border-block:1px solid var(--line);
+}
+#filters label {position:relative; display:grid; gap:.35rem; min-width:0; font-size:.875rem; color:var(--muted)}
+#filters label:first-child {flex:1 1 14rem}
+#filters input, #filters select, #filters button {
+  box-sizing:border-box; min-height:2.75rem; min-width:0; padding:.5rem .8rem;
+  border:1px solid var(--control); border-radius:3px;
+  background:var(--paper); color:var(--ink); font:inherit; font-size:.9375rem; line-height:1.25;
+}
+#filters input, #filters select {width:100%}
+#filters select {appearance:none; padding-inline-end:2.1rem}
+#filters label:has(select)::after {
+  content:""; position:absolute; right:.85rem; bottom:1.17rem;
+  width:.45rem; height:.45rem; border:solid currentColor; border-width:0 1.5px 1.5px 0;
+  transform:rotate(45deg); pointer-events:none;
+}
+#filters button {padding-inline:1.1rem; font-weight:550}
+#filters button:hover {background:var(--wash); border-color:var(--ink)}
+@media(max-width:680px) {
+  #filters:not([hidden]) {display:grid; grid-template-columns:repeat(2,minmax(0,1fr))}
+  #filters label:first-child {grid-column:1 / -1}
+  #filters button {justify-self:start}
+}
+.years{display:flex;flex-wrap:wrap;gap:1rem;font: .9rem/1.6 ui-monospace,monospace}
+[data-year]:not([hidden]){display:grid;grid-template-columns:96px minmax(0,1fr);gap:1rem;border-top:1px solid var(--line);margin-top:1.5rem}
+[data-entry]:not([hidden]) ~ [data-entry]:not([hidden]){border-top:1px solid var(--line)}
+[data-year] h2{font:1rem/1.5 ui-monospace,monospace;margin-top:1.5rem}
+@media(max-width:600px){[data-year]:not([hidden]){display:block}}
+</style>

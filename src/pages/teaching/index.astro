@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {getVisibleCourses,getVisibleArticles} from '../../lib/collections';
+import {localUrl} from '../../lib/links';
+import {preview} from '../../lib/visibility';
+import {visibleLessons} from '../../components/learning/lessons';
+import {getProfile} from '../../lib/portfolio';
+const subjects=getProfile().teaching_subjects;
+const [entries,articles]=await Promise.all([getVisibleCourses(),getVisibleArticles()]);
+const slugs=new Set(articles.map(a=>a.data.slug));
+const courses=entries.map(({data})=>({...data,lessons:visibleLessons(data.lessons,slugs)}));
+const lessons=courses.flatMap(course=>course.lessons.map(lesson=>({course,lesson,href:localUrl('/teaching/'+course.slug+'/#'+lesson.id)})));
+const videos=lessons.filter(({lesson})=>lesson.youtube_id);
+const resources=lessons.filter(({lesson})=>lesson.resources.length);
+---
+<BaseLayout title="Teaching"><h1>Teaching</h1>
+{preview && <p class="lead">I like to begin with a prediction. Before we run a program, we write down what we expect it to do. Then we step through the code until the program and our explanation agree.</p>}
+{subjects.length>0 && <section><h2>Subjects I teach</h2><ul>{subjects.map(subject=><li>{subject}</li>)}</ul></section>}
+{articles.length>0 && <a href={localUrl('/blog/')}>Read the blog</a>}
+{courses.length>0 && <section><h2>Courses</h2>{courses.map(c=><article><h3><a href={localUrl('/teaching/'+c.slug+'/')}>{c.title}</a></h3><p>{c.summary}</p><small>{[c.term,c.role,c.lessons.length && (c.lessons.length+' lesson'+(c.lessons.length===1?'':'s'))].filter(Boolean).join(' · ')}</small></article>)}</section>}
+{!courses.length && !subjects.length && <p>No courses are listed yet.</p>}
+{videos.length>0 && <section><h2>Teaching videos</h2>{videos.map(v=><p><a href={v.href}>{v.lesson.title}</a> · {v.course.title} · {v.lesson.language}</p>)}</section>}
+{resources.length>0 && <section><h2>Learning resources</h2>{resources.map(v=><p><a href={v.href}>{v.lesson.title}</a> · {v.course.title}</p>)}</section>}
+</BaseLayout>
+<style>.lead{max-width:65ch}article{border-top:1px solid var(--line);padding:.25rem 0 1.2rem}</style>

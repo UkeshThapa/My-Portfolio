@@ -1,0 +1,28 @@
+---
+interface Props { id: string; title:string }
+const { id, title }=Astro.props;
+---
+<div class="video">
+  <button hidden type="button" data-video={id} data-title={title}>Load video</button>
+  <a href={'https://www.youtube.com/watch?v='+id}>Watch on YouTube</a>
+</div>
+<script>
+  for(const button of document.querySelectorAll<HTMLButtonElement>('button[data-video]')){
+    button.hidden=false;
+    button.addEventListener('click',()=>{
+      const id=button.dataset.video;
+      if(!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      const player=document.createElement('iframe');
+      player.src='https://www.youtube-nocookie.com/embed/'+id;
+      player.title=button.dataset.title || 'Lesson video';
+      player.allowFullscreen=true;
+      player.tabIndex=0;
+      button.replaceWith(player);
+      player.focus();
+    },{once:true});
+  }
+</script>
+<style>
+button{border:1px solid var(--control);padding:.35rem .75rem;margin-right:1rem}
+.video :global(iframe){width:100%;aspect-ratio:16 / 9;display:block;margin:1rem 0}
+</style>

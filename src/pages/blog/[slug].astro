@@ -1,0 +1,16 @@
+---
+import {render} from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import {getVisibleCourses,getVisibleArticles} from '../../lib/collections';
+import {localUrl} from '../../lib/links';
+export async function getStaticPaths(){return (await getVisibleArticles()).map(entry=>({params:{slug:entry.data.slug},props:{entry}}));}
+const {entry}=Astro.props;
+const p=entry.data;
+const {Content}=await render(entry);
+const course=(await getVisibleCourses()).find(c=>c.data.slug===p.course_slug)?.data;
+const lessons=course?.lessons.filter(l=>l.article_slug===p.slug)??[];
+const target=course ? localUrl('/teaching/'+course.slug+'/'+(lessons.length===1?'#'+lessons[0].id:'')):null;
+---
+<ArticleLayout title={p.title} description={p.summary}><p><a href={localUrl('/blog/')}>← Blog</a></p>
+<h1>{p.title}</h1><small><time datetime={p.published}>{p.published}</time>{p.updated && <> · Revised <time datetime={p.updated}>{p.updated}</time></>}</small>
+<Content/>{course && target && <aside><h2>Related course</h2><a href={target}>{course.title}{lessons.length===1 && ' · '+lessons[0].title}</a></aside>}</ArticleLayout>

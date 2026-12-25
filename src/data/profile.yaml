@@ -1,0 +1,21 @@
+name: Ukesh Thapa
+last_updated_year: 2026
+tagline: Researcher
+intro: |-
+  Hi, I’m Ukesh Thapa, a Computer Engineering graduate from Tribhuvan University, Nepal. I currently work as a Research Associate at the AI Research Center and an Assistant Lecturer at the Advanced College of Engineering and Management.
+
+  I’m interested in understanding intelligence through the lens of neuroscience, particularly the Free Energy Principle and Active Inference as foundations for a unified theory of brain function. My long-term goal is to translate these ideas into intelligent agents for medical imaging and biomedical signal processing, ultimately contributing to better diagnosis, treatment, and patient care.
+teaching_subjects:
+  - Python for Data Science
+  - Artificial Intelligence
+  - Web Application Programming
+portrait: null
+links:
+  - label: Google Scholar
+    url: 'https://scholar.google.com/citations?user=hipEgA0AAAAJ&hl=en'
+  - label: LinkedIn
+    url: 'https://www.linkedin.com/in/ukesh-t-6037b51b0/'
+  - label: GitHub
+    url: 'https://github.com/UkeshThapa'
+  - label: Email
+    url: 'mailto:ukesh.thapa@acem.edu.np'

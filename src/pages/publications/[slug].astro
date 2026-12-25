@@ -1,0 +1,34 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import Byline from '../../components/papers/Byline.astro';
+import PublicationDetails from '../../components/papers/PublicationDetails.astro';
+import { resources, honors } from '../../features/papers/archive';
+import { localUrl } from '../../lib/links';
+import { getPortfolio } from '../../lib/portfolio';
+
+export async function getStaticPaths() {
+  const {papers, awards} = await getPortfolio();
+  return papers.map(paper => ({
+    params: {slug: paper.slug},
+    props: {paper, awards: honors(paper, awards)}
+  }));
+}
+const {paper, awards} = Astro.props;
+---
+<ArticleLayout title={paper.title}>
+  <a href={localUrl('/publications/?view=all#paper-'+paper.slug)}>← All publications</a>
+  <p>{[paper.venue,paper.published || paper.year].filter(Boolean).join(' · ')}</p>
+  <h1>{paper.title}</h1>
+  <p><Byline authors={paper.authors}/></p>
+  <nav aria-label="Publication resources">
+    {resources(paper).map(link=><a href={link.href}>{link.label}</a>)}
+    <a href="#cite"><span aria-hidden="true">❞</span> Cite</a>
+  </nav>
+  {awards.map(award=><p><a href={localUrl('/grants/#award-'+award.id)}>{award.title}</a></p>)}
+  {paper.summary && <p>{paper.summary}</p>}
+  {paper.contribution && <p>{paper.contribution}</p>}
+  <PublicationDetails paper={paper}/>
+</ArticleLayout>
+<style>
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;border-block:1px solid var(--line);padding:1rem 0;margin-top:1.25rem}
+</style>

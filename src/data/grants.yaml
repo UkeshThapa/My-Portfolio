@@ -1,0 +1,15 @@
+# Award year and role from the CV. Project listing: https://nce.edu.np/selected-projects-groups/
+- id: nce-research-grant-2024
+  title: "Unveiling Waste and its Ripple Effect: Analyzing the Impact of Waste of Water Resources Quality"
+  funder: National College of Engineering
+  award_year: 2024
+  public_amount: 200000
+  currency: NPR
+  title_url: https://nce.edu.np/wp-content/uploads/2025/07/NCE-Journal-inner-2082-for-mail-2-1.pdf
+  evidence_url: https://nce.edu.np/result-of-nce-research-grant-proposals-list-of-awardees/
+  role: Co-Investigator
+  start_date: "2024-02"
+  end_date: "2025-02"
+  paper_ids:
+    - "doi:10.1109/access.2025.3576295"
+  draft: false

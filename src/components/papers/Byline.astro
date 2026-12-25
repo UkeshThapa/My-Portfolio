@@ -1,0 +1,15 @@
+---
+import { getProfile, type Author } from '../../lib/portfolio';
+interface Props { authors: Author[] | string[] }
+const { authors } = Astro.props;
+const profileName = getProfile().name;
+const byline = authors.map(author => typeof author === 'string' ? {name: author} : author);
+function isProfileAuthor(author: Author) {
+  if (author.orcid) {
+    return author.orcid.replace('https://orcid.org/', '') === '0009-0001-4008-534X';
+  }
+  return author.name.trim().toLowerCase() === profileName.trim().toLowerCase();
+}
+---
+{byline.map((author, i) => <>{i > 0 && ', '}{isProfileAuthor(author) ? <strong>{author.name}</strong> : author.name}</>)}
+<style>strong { font-weight: 700; color: var(--ink); }</style>

@@ -1,0 +1,81 @@
+---
+const id = 'neural-' + crypto.randomUUID();
+const neurons = [
+  { x: 65, y: 171, angle: 18, size: .75 },
+  { x: 149, y: 73, angle: 62, size: .66 },
+  { x: 213, y: 180, angle: -27, size: 1.22 },
+  { x: 165, y: 286, angle: -48, size: .62 },
+  { x: 326, y: 80, angle: 38, size: .82 },
+  { x: 376, y: 219, angle: 138, size: .93 },
+  { x: 294, y: 292, angle: -119, size: .53 }
+];
+// Control points bend each axon between two cell bodies.
+const axons = [
+  [0, 2, 123, 197, 148, 158], [0, 1, 114, 152, 83, 110],
+  [1, 2, 169, 121, 209, 127], [2, 3, 187, 225, 186, 247],
+  [2, 4, 268, 158, 276, 111], [2, 5, 263, 167, 318, 237],
+  [4, 5, 359, 115, 334, 166], [5, 6, 330, 247, 335, 273],
+  [3, 6, 211, 264, 236, 308]
+].map(([a,b,x1,y1,x2,y2]) => ({
+  origin: neurons[a],
+  path: `M ${neurons[a].x} ${neurons[a].y} C ${x1} ${y1} ${x2} ${y2} ${neurons[b].x} ${neurons[b].y}`
+}));
+const branches = [
+  'M0 0 Q-15 -11 -24 -29 T-48 -54 M-21 -23 Q-35 -24 -44 -37 M-34 -43 L-34 -56',
+  'M0 0 Q-18 5 -36 0 T-63 8 M-31 1 Q-43 12 -53 15 M-47 3 L-57 -5',
+  'M0 0 Q-9 18 -14 30 T-32 53 M-12 25 Q-7 37 -11 47 M-23 44 L-39 46',
+  'M0 0 Q10 12 20 19 T42 39 M19 18 Q34 18 43 27',
+  'M0 0 Q8 -11 11 -24 T29 -44 M14 -30 Q11 -39 15 -48'
+];
+---
+<svg class="network" data-network viewBox="0 0 446 348" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id={id+'-glow'}>
+      <stop stop-color="currentColor" stop-opacity=".85"/>
+      <stop offset=".34" stop-color="currentColor" stop-opacity=".38"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </radialGradient>
+    <g id={id+'-cell'}>
+      {branches.map(d => <path d={d} fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>)}
+      <path fill="currentColor" d="M-21 -25 Q-3 -6 2 -10 L10 -24 Q5 -4 12 -3 L24 0 Q5 1 9 8 L19 18 Q1 3 -4 11 L-14 29 Q-7 7 -13 5 L-32 1 Q-6 2 -10 -9 Z"/>
+      <ellipse cx="-.8" cy="-.4" rx="2.7" ry="2.1" fill="var(--paper)" opacity=".85"/>
+    </g>
+  </defs>
+  <g>
+    {axons.map(({path}) => <path d={path} fill="none" stroke="currentColor" stroke-opacity=".46" stroke-width="1.45"/>)}
+    {neurons.map(({x,y,angle,size}) => <use href={'#'+id+'-cell'} transform={`translate(${x} ${y}) rotate(${angle}) scale(${size})`}/>)}
+    {axons.map(({path,origin}) => <g class="pulse" data-x={origin.x} data-y={origin.y} opacity="0">
+      <circle r="10" fill={'url(#'+id+'-glow)'}/>
+      <circle r="2.4" fill="white" stroke="currentColor" stroke-width=".65"/>
+      <animateMotion path={path} begin="indefinite" dur="1.3s"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.7;1" begin="indefinite" dur="1.3s"/>
+    </g>)}
+  </g>
+</svg>
+<style>
+.network { display:block; width:100%; color:var(--ink); mask-image:radial-gradient(ellipse closest-side, black 55%, rgba(0,0,0,.68) 83%, transparent 119%); }
+@media (prefers-reduced-motion:reduce) { .pulse { display:none; } }
+@media (max-width:720px), print { .network { display:none; } }
+</style>
+<script>
+  for (const svg of document.querySelectorAll<SVGSVGElement>('[data-network]')) {
+    const pulses = Array.from(svg.querySelectorAll<SVGGElement>('.pulse'));
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let lastPulse = -Infinity;
+    let previous: SVGGElement | undefined;
+    function respond(event: PointerEvent) {
+      if (reduced.matches) return;
+      const bounds = svg.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+      if (event.timeStamp - lastPulse < 530) return;
+      const distance = (pulse: SVGGElement) => Math.hypot(Number(pulse.dataset.x)-x*446, Number(pulse.dataset.y)-y*348);
+      const pulse = pulses.filter(p => p !== previous).sort((a,b) => distance(a)-distance(b))[0];
+      for (const animation of pulse.querySelectorAll<SVGAnimationElement>('animateMotion, animate')) animation.beginElement();
+      previous = pulse;
+      lastPulse = event.timeStamp;
+    }
+    svg.addEventListener('pointermove', respond);
+    svg.addEventListener('pointerdown', respond);
+  }
+</script>

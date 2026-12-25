@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import {getProfile,getPortfolio,getCVDownload} from '../lib/portfolio';
+import {getVisibleProjects,getVisibleCourses,getVisibleArticles} from '../lib/collections';
+import {localUrl} from '../lib/links';
+import {getUnderReview} from '../lib/manuscripts';
+import Controls from '../components/ui/Controls.astro';
+interface Props {title:string; description?:string}
+const profile=getProfile();
+const pdf=getCVDownload();
+const {title,description=profile.tagline}=Astro.props;
+const [data,projects,courses,articles]=await Promise.all([getPortfolio(),getVisibleProjects(),getVisibleCourses(),getVisibleArticles()]);
+const manuscripts=await getUnderReview();
+const links=[
+ {label:'Research',path:'/research',visible:projects.length},
+ {label:'Publications',path:'/publications',visible:data.papers.length||manuscripts.length},
+ {label:'Grants and Awards',path:'/grants',visible:true},
+ {label:'Teaching',path:'/teaching',visible:courses.length||profile.teaching_subjects.length},
+ {label:'Blog',path:'/blog',visible:articles.length}
+].filter(item=>item.visible);
+const canonical=Astro.site && new URL(Astro.url.pathname,Astro.site);
+const base=localUrl('/');
+---
+<!doctype html><html lang="en" data-base={base}><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<script is:inline>(()=>{try{const theme=localStorage.getItem('portfolio-theme:'+document.documentElement.dataset.base);if(theme==='dark'||theme==='light') document.documentElement.dataset.theme=theme}catch{}})()</script>
+<title>{title.includes(profile.name)?title:title+' · '+profile.name}</title><meta name="description" content={description}/>{canonical&&<link rel="canonical" href={canonical}/>}
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="mast-inner frame">
+<a href={base} class="identity">{profile.name}</a>
+<nav id="main-nav" aria-label="Main navigation">{links.map(({label,path})=><a href={localUrl(path)} aria-current={('/'+Astro.url.pathname.replace(/^\/+|\/+$/g,'')+'/').startsWith(localUrl(path)+'/')?'page':undefined}>{label}</a>)}{pdf && <a href={pdf} download>CV</a>}</nav>
+<Controls/>
+</div></header>
+{data.preview&&<aside class="preview-strip"><div class="frame"><span class="status-dot"></span> Local preview <span class="preview-divider">/</span> Draft text and sample records</div></aside>}
+<main tabindex="-1" id="main" class="frame"><slot/></main>
+<footer class="frame site-footer">
+  <small>{profile.last_updated_year && `© ${profile.last_updated_year} `}<a href={base}>{profile.name}</a></small>
+  <div>{profile.links.filter(l=>['email','orcid'].includes(l.label.toLowerCase())).map(l=><a href={l.url}>{l.label}</a>)}{pdf && <a href={pdf} download>CV</a>}<a href={localUrl('/grants/')}>Grants and Awards</a></div></footer>
+</body></html>

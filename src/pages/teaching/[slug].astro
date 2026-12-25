@@ -1,0 +1,23 @@
+---
+import {render} from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import Video from '../../components/learning/Video.astro';
+import {getVisibleCourses,getVisibleArticles} from '../../lib/collections';
+import {localUrl} from '../../lib/links';
+import {visibleLessons} from '../../components/learning/lessons';
+export async function getStaticPaths(){return (await getVisibleCourses()).map(entry=>({params:{slug:entry.data.slug},props:{entry}}));}
+const {entry}=Astro.props;
+const c=entry.data;
+const {Content}=await render(entry);
+const articles=new Map((await getVisibleArticles()).map(a=>[a.data.slug,a.data]));
+const lessons=visibleLessons(c.lessons,new Set(articles.keys()));
+const href=(url:string)=>url.startsWith('/') ? localUrl(url):url;
+---
+<ArticleLayout title={c.title} description={c.summary}><p><a href={localUrl('/teaching/')}>← Teaching</a></p>
+<h1>{c.title}</h1><p>{c.summary}</p><small>{[c.term,c.institution,c.role].filter(Boolean).join(' · ')}</small><Content/>
+{lessons.length>0 && <section><h2>Lessons</h2>{lessons.map(l=><section id={l.id}><h3>{l.title}</h3><small>{l.language}</small>
+{l.youtube_id && <Video id={l.youtube_id} title={l.title}/>}
+{l.transcript && <p><a href={href(l.transcript)}>Read the transcript</a></p>}
+{l.article_slug && articles.has(l.article_slug) && <p><a href={localUrl('/blog/'+l.article_slug+'/')}>{articles.get(l.article_slug)?.title}</a></p>}
+{l.resources.map(r=><p><a href={href(r.url)}>{r.label} ({r.type})</a></p>)}</section>)}</section>}
+</ArticleLayout>

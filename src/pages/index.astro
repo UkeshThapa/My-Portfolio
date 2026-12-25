@@ -1,0 +1,64 @@
+---
+import Byline from "../components/papers/Byline.astro";
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProfileNetwork from '../components/ui/ProfileNetwork.astro';
+import PaperRow from '../components/papers/PaperRow.astro';
+import AwardRow from '../components/research/AwardRow.astro';
+import GrantRow from '../components/research/GrantRow.astro';
+import {getPortfolio,getProfile,getCVDownload,grantStatus} from '../lib/portfolio';
+import {getVisibleArticles,getVisibleProjects} from '../lib/collections';
+import {localUrl} from '../lib/links';
+import {getUnderReview} from '../lib/manuscripts';
+const [data,articles,projects,manuscripts]=await Promise.all([getPortfolio(),getVisibleArticles(),getVisibleProjects(),getUnderReview()]);
+const profile=getProfile();
+const pdf=getCVDownload();
+const selected=data.selectedIds.flatMap(id=>data.papers.filter(p=>p.id===id));
+const papers=(selected.length ? selected : [...data.papers].sort((a,b)=>(b.year??0)-(a.year??0))).slice(0,3);
+const awards=data.awards.filter(a=>a.show_on_home).sort((a,b)=>(b.year??0)-(a.year??0)).slice(0,2);
+const recentGrants=[...data.grants].sort((a,b)=>(b.award_year??0)-(a.award_year??0));
+const grant=recentGrants.find(g=>grantStatus(g,data.today)==='Active') ?? recentGrants[0];
+const latest=articles.sort((a,b)=>b.data.published.localeCompare(a.data.published)).slice(0,2);
+---
+<BaseLayout title={profile.name} description={profile.tagline}>
+  <div class="home">
+    <section class="hero" aria-labelledby="name">
+      <div class="hero-copy">
+        <p class="location"><span aria-hidden="true">◎</span> Kathmandu, Nepal</p>
+        <h1 id="name">{profile.name}</h1>
+        <p class="role">{profile.tagline}</p>
+        {profile.intro && <p class="intro profile-intro">{profile.intro}</p>}
+        <div class="actions">
+          {projects.length>0 && <a class="research-link" href={localUrl('/research/')}>Explore research <span aria-hidden="true">↗</span></a>}
+          {pdf && <a class="cv-link" href={pdf} download>Download CV <span aria-hidden="true">↓</span></a>}
+        </div>
+        {profile.links.length>0 && <nav class="contacts" aria-label="Contact and profiles">{profile.links.map(l=><a href={l.url}>{l.label}</a>)}</nav>}
+      </div>
+      <ProfileNetwork/>
+    </section>
+    {papers.length>0 && <section class="home-section"><div class="section-heading"><h2>{selected.length?'Selected Publications':'Recent Publications'}</h2><a href={localUrl('/publications/?view=all')}>All publications <span>↗</span></a></div>
+       {papers.map(paper=><PaperRow paper={paper} selected={selected.includes(paper)} compact awards={data.awards}/>)}
+    </section>}
+    {manuscripts.length>0 && <section class="home-section">
+      <div class="section-heading"><h2>Under review</h2><a href={localUrl('/publications/#under-review')}>All manuscripts ↗</a></div>
+      <h3><a href={localUrl('/publications/#'+manuscripts[0].id)}>{manuscripts[0].title}</a></h3>
+      <p><Byline authors={manuscripts[0].authors}/></p>
+    </section>}
+    {awards.length>0 && <section class="home-section"><div class="section-heading"><h2>Awards</h2><a href={localUrl('/grants/#awards')}>All awards ↗</a></div>{awards.map(award=><AwardRow award={award} compact/>)}</section>}
+    {grant && <section class="home-section"><div class="section-heading"><h2>Research Grants</h2><a href={localUrl('/grants/#grants')}>Research funding ↗</a></div><GrantRow grant={grant} today={data.today} compact/></section>}
+    {latest.length>0 && <section class="home-section"><div class="section-heading"><h2>Recent articles</h2><a href={localUrl('/blog/')}>Blog ↗</a></div>{latest.map(a=><article><h3><a href={localUrl('/blog/'+a.data.slug+'/')}>{a.data.title}</a></h3><p>{a.data.summary}</p></article>)}</section>}
+  </div>
+</BaseLayout>
+<style>
+.home{max-width:960px;margin:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:clamp(1.5rem,3vw,2rem);align-items:center;padding:1.5rem 0 clamp(2.5rem,6vw,4.5rem)}
+.location{font: .76rem ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 1rem;display:flex;gap:.6rem;align-items:center}
+.location span{font-size:1.1rem}
+.hero h1{font:normal clamp(3.45rem,6.6vw,5.45rem)/.99 Georgia,serif;letter-spacing:-.075em;margin:0 0 .65rem}
+.role{font:italic clamp(1.35rem,2.7vw,1.95rem)/1.25 Georgia,serif;letter-spacing:-.035em;margin:0}
+.intro{font-size:1.01rem;line-height:1.7;color:var(--muted);margin:1.45rem 0 0;max-width:48ch}
+.actions{display:flex;align-items:center;gap:1.4rem;margin-top:1.6rem;flex-wrap:wrap}.actions a{font-size:.88rem;font-weight:550}.actions span,.section-heading span{margin-left:.25rem}
+.research-link{display:inline-flex;gap:.4rem;background:var(--ink);color:var(--paper)!important;text-decoration:none;padding:.65rem .95rem}.cv-link{text-underline-offset:.25em}
+.contacts{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.1rem;font-size:.87rem;color:var(--muted)}
+.home-section{border-top:1px solid var(--line);padding:2.1rem 0 2.7rem}.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:.9rem;margin-bottom:1.2rem}.section-heading h2{margin:0;font:normal clamp(1.8rem,3.6vw,2.45rem)/1.15 Georgia,serif;letter-spacing:-.05em}.section-heading a{font-size:.85rem;white-space:nowrap}
+@media print,(max-width:720px){.hero{grid-template-columns:minmax(0,1fr);gap:1.9rem}.section-heading{flex-wrap:wrap}.home-section{padding:1.7rem 0}}
+</style>

@@ -1,0 +1,24 @@
+---
+import type { Paper, Award } from '../../lib/portfolio';
+import { localUrl } from '../../lib/links';
+import { honors, resources } from '../../features/papers/archive';
+import Byline from './Byline.astro';
+interface Props {paper:Paper; selected:boolean; compact?:boolean; awards?:Award[]}
+const {paper, selected, compact=false, awards=[]} = Astro.props;
+const href = localUrl('/publications/'+paper.slug+'/');
+const links = resources(paper).filter(link=>['Publication record','Full text'].includes(link.label));
+---
+<article id={'paper-'+paper.slug} class:list={['paper-row',{selected,compact}]}>
+  <div class="meta">{selected && <span class="selection">Selected</span>}{[paper.year,paper.venue].filter(Boolean).join(' · ')}</div>
+  <h3><a href={href}>{paper.title}</a></h3>
+  {paper.authors.length>0 && <p class="byline"><Byline authors={paper.authors}/></p>}
+  {(paper.contribution || paper.summary) && <p>{paper.contribution || paper.summary}</p>}
+  {!compact && honors(paper,awards).map(award => <p><a href={localUrl('/grants/#award-'+award.id)}>{award.title}</a></p>)}
+  <div class="links">
+    {links.map(link=><a href={link.href}>{link.label}</a>)}
+    <a href={href+"#cite"}><span aria-hidden="true">❞</span> Cite</a>
+  </div>
+</article>
+<style>
+.paper-row{margin:1.5rem 0;padding-inline-start:1rem;overflow-wrap:anywhere}.selected{border-inline-start:2px solid var(--ink)}.meta,.selection{font: .78rem/1.6 ui-monospace,monospace;color:var(--muted)}.selection{color:var(--ink);font-weight:700;margin-right:.8rem}.paper-row h3{font:600 1.22rem/1.4 system-ui,sans-serif;margin:.35rem 0}.paper-row h3 a{text-decoration:none}.paper-row h3 a:hover{text-decoration:underline}.paper-row p{margin:.4rem 0;color:var(--muted)}.links{display:flex;align-items:baseline;flex-wrap:wrap;gap:1rem;margin-top:.6rem}
+</style>
