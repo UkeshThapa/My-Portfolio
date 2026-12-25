@@ -21,7 +21,8 @@ Open the local URL printed by Astro, usually http://localhost:4321. The site bui
 | --- | --- |
 | Profile, highlights, funding, awards or CV | `src/data/*.yaml` |
 | Publications | `src/data/publications.yaml` and the reviewed snapshot in `src/data/generated/`. See [import steps](OPERATIONS.md#import-review-and-recover). |
-| Projects, courses or posts | Markdown in the research, teaching or blog directory under `src/content/` |
+| Teaching descriptions, semester details and material links | `src/data/teaching.ts` |
+| Projects or posts | Markdown in the research or blog directory under `src/content/` |
 | Pages and styling | `src/pages/`, `src/components/`, `src/layouts/` and `src/styles/` |
 | Downloadable CV and images | `public/` |
 

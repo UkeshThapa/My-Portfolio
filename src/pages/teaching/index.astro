@@ -1,25 +1,144 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import {getVisibleCourses,getVisibleArticles} from '../../lib/collections';
-import {localUrl} from '../../lib/links';
-import {preview} from '../../lib/visibility';
-import {visibleLessons} from '../../components/learning/lessons';
-import {getProfile} from '../../lib/portfolio';
-const subjects=getProfile().teaching_subjects;
-const [entries,articles]=await Promise.all([getVisibleCourses(),getVisibleArticles()]);
-const slugs=new Set(articles.map(a=>a.data.slug));
-const courses=entries.map(({data})=>({...data,lessons:visibleLessons(data.lessons,slugs)}));
-const lessons=courses.flatMap(course=>course.lessons.map(lesson=>({course,lesson,href:localUrl('/teaching/'+course.slug+'/#'+lesson.id)})));
-const videos=lessons.filter(({lesson})=>lesson.youtube_id);
-const resources=lessons.filter(({lesson})=>lesson.resources.length);
+import { teachingSections } from '../../data/teaching';
+import { getVisibleCourses, getVisibleArticles } from '../../lib/collections';
+import { localUrl } from '../../lib/links';
+
+const [courses, articles] = await Promise.all([getVisibleCourses(), getVisibleArticles()]);
 ---
-<BaseLayout title="Teaching"><h1>Teaching</h1>
-{preview && <p class="lead">I like to begin with a prediction. Before we run a program, we write down what we expect it to do. Then we step through the code until the program and our explanation agree.</p>}
-{subjects.length>0 && <section><h2>Subjects I teach</h2><ul>{subjects.map(subject=><li>{subject}</li>)}</ul></section>}
-{articles.length>0 && <a href={localUrl('/blog/')}>Read the blog</a>}
-{courses.length>0 && <section><h2>Courses</h2>{courses.map(c=><article><h3><a href={localUrl('/teaching/'+c.slug+'/')}>{c.title}</a></h3><p>{c.summary}</p><small>{[c.term,c.role,c.lessons.length && (c.lessons.length+' lesson'+(c.lessons.length===1?'':'s'))].filter(Boolean).join(' · ')}</small></article>)}</section>}
-{!courses.length && !subjects.length && <p>No courses are listed yet.</p>}
-{videos.length>0 && <section><h2>Teaching videos</h2>{videos.map(v=><p><a href={v.href}>{v.lesson.title}</a> · {v.course.title} · {v.lesson.language}</p>)}</section>}
-{resources.length>0 && <section><h2>Learning resources</h2>{resources.map(v=><p><a href={v.href}>{v.lesson.title}</a> · {v.course.title}</p>)}</section>}
+<BaseLayout title="Teaching">
+  <h1>Teaching</h1>
+  <p class="lead">I’ve been teaching since <time datetime="2023-03-15">March 15, 2023</time>. At the Advanced College of Engineering and Management, I teach engineering students in Tribhuvan University’s Institute of Engineering curriculum.</p>
+  <div class="catalog">
+    <nav class="directory" aria-label="Teaching directory">
+      {teachingSections.map(section => (
+        <div>
+          <p>{section.title}</p>
+          <ul>{section.entries.map(entry => <li><a href={'#' + entry.id}>{entry.title}</a></li>)}</ul>
+        </div>
+      ))}
+    </nav>
+    <div class="subjects">
+      {teachingSections.map(section => (
+        <section class="group">
+          <h2>{section.title}</h2>
+          {section.entries.map(entry => (
+            <article id={entry.id} aria-labelledby={entry.id + '-title'}>
+              <header>
+                <h3 id={entry.id + '-title'}>{entry.title}</h3>
+                <p>{entry.term}</p>
+              </header>
+              <div class="body">
+                {entry.description.map(paragraph => <p>{paragraph}</p>)}
+                {entry.programs && <div class="programs">{entry.programs.map(program =>
+                  <section class="program">
+                    <h4>{program.name}</h4>
+                    <p>Semester {program.semester} · {program.code}{program.credits && ' · ' + program.credits + ' credits'}</p>
+                    <dl aria-label="Hours per week">
+                      <div><dt>Lecture</dt><dd>{program.lecture} h/week</dd></div>
+                      <div><dt>Tutorial</dt><dd>{program.tutorial} h/week</dd></div>
+                      <div><dt>Practical</dt><dd>{program.practical} h/week</dd></div>
+                    </dl>
+                  </section>
+                )}</div>}
+              </div>
+              <details>
+                <summary>Teaching materials</summary>
+                <div class="materials">
+                  <ul>{entry.materials.map(({label, url}) => (
+                    <li><a href={url.startsWith('/') ? localUrl(url) : url}>{label}</a></li>
+                  ))}</ul>
+                  {entry.slides && <>
+                    <h4>Lecture slides</h4>
+                    <ol data-slide-section={entry.slideSection}>{entry.slides.map(slide => <li><a href={slide.url}>{slide.label}</a></li>)}</ol>
+                    <a href={entry.slidesFolder}>Open live slides folder</a>
+                  </>}
+                  {entry.courseFiles && <>
+                    <h4>Code and course files</h4>
+                    <ul>{entry.courseFiles.map(file => <li><a href={file.url}>{file.label}</a></li>)}</ul>
+                  </>}
+                </div>
+              </details>
+            </article>
+          ))}
+        </section>
+      ))}
+    </div>
+  </div>
+  {courses.length > 0 && <section><h2>Lessons</h2>{courses.map(({data}) => <p><a href={localUrl('/teaching/' + data.slug + '/')}>{data.title}</a></p>)}</section>}
+  {articles.length > 0 && <p><a href={localUrl('/blog/')}>Read the blog</a></p>}
 </BaseLayout>
-<style>.lead{max-width:65ch}article{border-top:1px solid var(--line);padding:.25rem 0 1.2rem}</style>
+
+<script>
+  async function refreshLectureSlides() {
+    const response = await fetch('https://raw.githubusercontent.com/UkeshThapa/engineering-courses/HEAD/README.md', {
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+    });
+    if (!response.ok) return;
+    const markdown = await response.text();
+    const sections = markdown.split(/^## /m);
+    for (const list of document.querySelectorAll<HTMLOListElement>('[data-slide-section]')) {
+      const section = sections.find(text => text.split('\n', 1)[0].trim() === list.dataset.slideSection);
+      if (!section) continue;
+      const items: HTMLLIElement[] = [];
+      for (const line of section.split('\n')) {
+        if (!line.trimStart().startsWith('|')) continue;
+        const cells = line.trim().replace(/^\||\|$/g, '').split('|').map(cell => cell.trim());
+        const link = cells.at(-1)?.match(/\[[^\]]+\]\((https:\/\/docs\.google\.com\/presentation\/d\/[a-zA-Z0-9_-]+[^\s)]*)\)/);
+        const title = cells.at(-2);
+        if (!link || !title) continue;
+        const anchor = document.createElement('a');
+        anchor.href = link[1];
+        anchor.textContent = title;
+        const item = document.createElement('li');
+        item.append(anchor);
+        items.push(item);
+      }
+      if (items.length) list.replaceChildren(...items);
+    }
+  }
+
+  // Static links remain usable if the course index is unavailable.
+  refreshLectureSlides().catch(() => {});
+</script>
+
+<style>
+  .lead { max-width: 72ch; }
+  .catalog { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr); align-items: start; gap: clamp(1.5rem, 4vw, 3rem); margin-top: 2.5rem; }
+  .directory { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; padding: .25rem .8rem .4rem .15rem; }
+  .directory div + div { margin-top: 1.2rem; }
+  .directory p { font-weight: 650; font-size: .92rem; margin: 0 0 .3rem; }
+  .directory a { display: block; padding: .25rem .65rem; border-left: 2px solid var(--line); color: var(--muted); font-size: .86rem; text-decoration: none; }
+  .directory a:is(:hover,:focus-visible) { color: var(--ink); border-color: currentColor; }
+  .group + .group { margin-top: 3rem; }
+  h2 { margin: 0 0 1rem; }
+  article { border: 1px solid var(--line); border-radius: .8rem; scroll-margin-top: 1rem; }
+  article + article { margin-top: 1.6rem; }
+  article:target { border-color: var(--control); }
+  article header { padding: 1.25rem clamp(1rem, 3vw, 1.6rem); background: var(--wash); border-radius: .8rem .8rem 0 0; border-bottom: 1px solid var(--line); }
+  h3 { margin: 0; font-size: clamp(1.25rem, 2.3vw, 1.55rem); }
+  article header p, .program p { margin: .35rem 0 0; color: var(--muted); font-size: .9rem; }
+  .body, .materials { padding: 1.2rem clamp(1rem, 3vw, 1.6rem); }
+  .body > p { margin: 0; }
+  .body > p + p { margin-top: .65rem; }
+  .programs { margin-top: 1rem; }
+  .program { border-top: 1px solid var(--line); padding-top: .8rem; }
+  .program + .program { margin-top: .85rem; }
+  h4, summary { font-weight: 650; }
+  dl { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-top: .45rem; font-size: .85rem; }
+  dl div { display: flex; gap: .3rem; }
+  dt { color: var(--muted); }
+  dd { font-variant-numeric: tabular-nums; }
+  details { border-top: 1px solid var(--line); }
+  summary { cursor: pointer; padding: .8rem clamp(1rem, 3vw, 1.6rem); font-size: .93rem; }
+  .materials { padding-top: .15rem; }
+  .materials li { margin: .35rem 0; }
+  .materials h4 { margin-top: 1.2rem; }
+  .materials ol { list-style: decimal; padding-left: 1.4rem; }
+  @media (max-width: 760px) {
+    .catalog { display: block; margin-top: 1.75rem; }
+    .directory { position: static; max-height: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .directory div + div { margin-top: 0; }
+  }
+</style>

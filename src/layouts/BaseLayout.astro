@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import {getProfile,getPortfolio,getCVDownload} from '../lib/portfolio';
-import {getVisibleProjects,getVisibleCourses,getVisibleArticles} from '../lib/collections';
+import {getVisibleProjects,getVisibleArticles} from '../lib/collections';
 import {localUrl} from '../lib/links';
 import {getUnderReview} from '../lib/manuscripts';
 import Controls from '../components/ui/Controls.astro';
@@ -9,13 +9,13 @@ interface Props {title:string; description?:string}
 const profile=getProfile();
 const pdf=getCVDownload();
 const {title,description=profile.tagline}=Astro.props;
-const [data,projects,courses,articles]=await Promise.all([getPortfolio(),getVisibleProjects(),getVisibleCourses(),getVisibleArticles()]);
+const [data,projects,articles]=await Promise.all([getPortfolio(),getVisibleProjects(),getVisibleArticles()]);
 const manuscripts=await getUnderReview();
 const links=[
  {label:'Research',path:'/research',visible:projects.length},
  {label:'Publications',path:'/publications',visible:data.papers.length||manuscripts.length},
  {label:'Grants and Awards',path:'/grants',visible:true},
- {label:'Teaching',path:'/teaching',visible:courses.length||profile.teaching_subjects.length},
+ {label:'Teaching',path:'/teaching',visible:true},
  {label:'Blog',path:'/blog',visible:articles.length}
 ].filter(item=>item.visible);
 const canonical=Astro.site && new URL(Astro.url.pathname,Astro.site);
