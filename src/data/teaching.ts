@@ -6,9 +6,7 @@ interface TeachingEntry {
   term: string;
   description: string[];
   programs?: { name: string; semester: number; code: string; credits?: number; lecture: number; tutorial: number; practical: number }[];
-  slideSection?: string;
   slides?: Material[];
-  slidesFolder?: string;
   courseFiles?: Material[];
   materials: Material[];
 }
@@ -28,17 +26,15 @@ export const teachingSections: { title: string; entries: TeachingEntry[] }[] = [
           { name: "Electronics, Communication and Information Engineering", semester: 5, code: "ENCT 305", credits: 3, lecture: 3, tutorial: 1, practical: 1.5 },
           { name: "Computer Engineering", semester: 6, code: "ENCT 351", credits: 3, lecture: 3, tutorial: 1, practical: 3 },
         ],
-        slideSection: "Artificial Intelligence (BCT & BEI)",
         slides: [
-          { label: "Introduction to AI", url: "https://docs.google.com/presentation/d/1AHEAzehhmbLU77LVjfYbHvai4hjR6swH-XNeaoULU3c/edit?usp=drivesdk" },
-          { label: "Problem Solving and Search", url: "https://docs.google.com/presentation/d/1qcQBpBIYu1fhP6RM708XhYzFIMza6kGRywfIE3LD0pM/edit?usp=drivesdk" },
-          { label: "Knowledge Representation and Probabilistic Reasoning", url: "https://docs.google.com/presentation/d/1rSv1ttPDNYiHE-HMWMsrIkkuv10M08QeLbSgMasK9AE/edit?usp=drivesdk" },
-          { label: "Machine Learning Foundations", url: "https://docs.google.com/presentation/d/1sTS7zC1XCtuxi8O5WZ_pGgpMENBrXH3ge0bEgCAnFsA/edit?usp=drivesdk" },
-          { label: "Neural Networks and Deep Learning", url: "https://docs.google.com/presentation/d/12k2pE-5yiQEUzzCAielcCxIWhGhseD5DqKgPb3VmeFA/edit?usp=drivesdk" },
-          { label: "AI Applications", url: "https://docs.google.com/presentation/d/1Bn5wNDFrf5nIYFmslaX-0H3lrPBfTT5xz_jat_vxzZY/edit?usp=drivesdk" },
-          { label: "Emerging Trends", url: "https://docs.google.com/presentation/d/1UWTK-kXQT4RYrNYsUEwwHMZP_qJudsmHtJJPOb1Khoo/edit?usp=drivesdk" },
+          { label: "Introduction to AI", url: "/teaching/introduction-to-ai.pdf" },
+          { label: "Problem Solving and Search", url: "/teaching/problem-solving-and-search.pdf" },
+          { label: "Knowledge Representation and Probabilistic Reasoning", url: "/teaching/knowledge-representation-and-probabilistic-reasoning.pdf" },
+          { label: "Machine Learning Foundations", url: "/teaching/machine-learning-foundations.pdf" },
+          { label: "Neural Networks and Deep Learning", url: "/teaching/neural-networks-and-deep-learning.pdf" },
+          { label: "AI Applications", url: "/teaching/ai-applications.pdf" },
+          { label: "Emerging Trends", url: "/teaching/emerging-trends.pdf" },
         ],
-        slidesFolder: "https://drive.google.com/drive/folders/1OgcoCMTeZnvjsNEywJur4DBnnI0ZOoYT",
         courseFiles: [
           { label: "All course files", url: "https://github.com/UkeshThapa/engineering-courses/tree/HEAD/artificial-intelligence" },
           { label: "BCT micro-syllabus", url: "https://github.com/UkeshThapa/engineering-courses/blob/HEAD/artificial-intelligence/bct/BE_AI_BCT_Micro-syllabus_V2.0.docx" },
@@ -73,12 +69,10 @@ export const teachingSections: { title: string; entries: TeachingEntry[] }[] = [
         programs: [
           { name: "Electronics, Communication and Information Engineering", semester: 5, code: "ENCT 329", lecture: 3, tutorial: 2, practical: 1 },
         ],
-        slideSection: "Python for Data Science",
         slides: [
-          { label: "Introduction to Python", url: "https://docs.google.com/presentation/d/1hQyxTmCmSxYV_UXHmOwUzbtY6JaPDaFJsC8KfaZydGs/edit?usp=drivesdk" },
-          { label: "Foundations of Data Science", url: "https://docs.google.com/presentation/d/1-shFiF920_0Ng9XhQQ0Fn2fUMcfyfhfX2EYswy3b5MA/edit?usp=drivesdk" },
+          { label: "Introduction to Python", url: "/teaching/introduction-to-python.pdf" },
+          { label: "Foundations of Data Science", url: "/teaching/foundations-of-data-science.pdf" },
         ],
-        slidesFolder: "https://drive.google.com/drive/folders/1t6TQUD-xHBCsp6AQRN8hxqWMcbhn663h",
         courseFiles: [
           { label: "All course files", url: "https://github.com/UkeshThapa/engineering-courses/tree/HEAD/python-for-data-science" },
           { label: "Chapter 1 notebook", url: "https://github.com/UkeshThapa/engineering-courses/blob/HEAD/python-for-data-science/begin/chapter%201/basic.ipynb" },
@@ -91,8 +85,8 @@ export const teachingSections: { title: string; entries: TeachingEntry[] }[] = [
             url: "/teaching/enct-329-syllabus.pdf",
           },
           {
-            label: "Course overview slides (PPTX)",
-            url: "/teaching/enct-329-overview.pptx",
+            label: "Course overview slides (PDF)",
+            url: "/teaching/enct-329-overview.pdf",
           },
           {
             label: "Python basics notebook on GitHub",
@@ -110,16 +104,14 @@ export const teachingSections: { title: string; entries: TeachingEntry[] }[] = [
         programs: [
           { name: "Computer Engineering", semester: 5, code: "ENCT 302", credits: 3, lecture: 3, tutorial: 1, practical: 3 },
         ],
-        slideSection: "Web Application Programming",
         slides: [
-          { label: "Web Technology", url: "https://docs.google.com/presentation/d/1F4cwHC3Mz4ms0tE73v3tD1JrLpgS0DAoyzec5lkKJAY/edit?usp=drivesdk" },
-          { label: "JavaScript and Client-Side Programming", url: "https://docs.google.com/presentation/d/1O8JwFnHgJ6gJUpvwOJDrsp0rRJHx-5tRd4bshaET9K0/edit?usp=drivesdk" },
-          { label: "Server-Side Web Programming", url: "https://docs.google.com/presentation/d/1p_SwzosyDZAoD5R8OOjsKElW4JiA3rjkGuKm-zLznPQ/edit?usp=drivesdk" },
-          { label: "Web Services & APIs", url: "https://docs.google.com/presentation/d/13t2MNmOV3qmZlBmow4jkWlIHQanDYyLdAIvs0hWGtd0/edit?usp=drivesdk" },
-          { label: "Web Application Security", url: "https://docs.google.com/presentation/d/1Cbo0ky7rrSuDKJEe3S9R7_2qwUYQoEUjv-zc2O9sPIY/edit?usp=drivesdk" },
-          { label: "Web Application Deployment and Modern Trends", url: "https://docs.google.com/presentation/d/10t5lptqOaAFZldBdTVkjn8Uv2IfpiJLfZUtRJ7XkoiU/edit?usp=drivesdk" },
+          { label: "Web Technology", url: "/teaching/web-technology.pdf" },
+          { label: "JavaScript and Client-Side Programming", url: "/teaching/javascript-and-client-side-programming.pdf" },
+          { label: "Server-Side Web Programming", url: "/teaching/server-side-web-programming.pdf" },
+          { label: "Web Services & APIs", url: "/teaching/web-services-apis.pdf" },
+          { label: "Web Application Security", url: "/teaching/web-application-security.pdf" },
+          { label: "Web Application Deployment and Modern Trends", url: "/teaching/web-application-deployment-and-modern-trends.pdf" },
         ],
-        slidesFolder: "https://drive.google.com/drive/folders/1bOklTTesB0vxrv-aSKqD09mJv8_mMP2i",
         courseFiles: [
           { label: "All course files", url: "https://github.com/UkeshThapa/engineering-courses/tree/HEAD/web-application-programming" },
           { label: "Syllabus", url: "https://github.com/UkeshThapa/engineering-courses/blob/HEAD/web-application-programming/syllabi/web_technology.pdf" },
@@ -182,16 +174,8 @@ export const teachingSections: { title: string; entries: TeachingEntry[] }[] = [
         ],
         materials: [
           {
-            label: "View slides",
-            url: "https://docs.google.com/presentation/d/12VsGIK46s9ubKbgh4tFwIx29DSAG_M3s7WjdRA1OPK4/edit?usp=sharing",
-          },
-          {
             label: "Download slides (PDF)",
-            url: "https://docs.google.com/presentation/d/12VsGIK46s9ubKbgh4tFwIx29DSAG_M3s7WjdRA1OPK4/export/pdf",
-          },
-          {
-            label: "Download slides (PPTX)",
-            url: "https://docs.google.com/presentation/d/12VsGIK46s9ubKbgh4tFwIx29DSAG_M3s7WjdRA1OPK4/export/pptx",
+            url: "/teaching/latex-workshop.pdf",
           },
         ],
       },
@@ -209,12 +193,8 @@ export const teachingSections: { title: string; entries: TeachingEntry[] }[] = [
         ],
         materials: [
           {
-            label: "View slides",
-            url: "https://docs.google.com/presentation/d/1hK1Sm2vsJVxRZVq-yFTyfxd2NbK8xcDCt1bUisi-IDo/edit?usp=sharing",
-          },
-          {
             label: "Download slides (PDF)",
-            url: "https://docs.google.com/presentation/d/1hK1Sm2vsJVxRZVq-yFTyfxd2NbK8xcDCt1bUisi-IDo/export/pdf",
+            url: "/teaching/introduction-to-generative-ai.pdf",
           },
         ],
       },
@@ -227,12 +207,8 @@ export const teachingSections: { title: string; entries: TeachingEntry[] }[] = [
         ],
         materials: [
           {
-            label: "View slides",
-            url: "https://docs.google.com/presentation/d/11Z4VDmwKcMlnQY0mT9nFACMkHeLHC1_i4ChK3HTie7I/edit?usp=sharing",
-          },
-          {
             label: "Download slides (PDF)",
-            url: "https://docs.google.com/presentation/d/11Z4VDmwKcMlnQY0mT9nFACMkHeLHC1_i4ChK3HTie7I/export/pdf",
+            url: "/teaching/life-with-agents.pdf",
           },
         ],
       },
